@@ -26,7 +26,14 @@ No changes have been made. Every database, storage and access-rule step below wa
 - Each document can be Missing, Pending, Approved, Rejected (with a reason), or Expired. A document is Expired when its expiry or review date has passed.
 - People can upload a replacement. The older file is kept until an admin decides, then deleted after a set number of days.
 - Locums and employers each get a "Documents" page with a checklist. Admins get a review queue: open the file through a short-lived private link, approve, reject with a reason, or set an expiry date.
-- An account counts as "approved" when all its required documents are approved. This gives you the admin approval you asked for earlier. Whether that approval should block applying or posting is a decision for you (below).
+- An account counts as "approved" when all its required documents are approved and an admin has approved the account.
+
+## Approval is required (confirmed)
+- A locum cannot apply for a shift until their account is approved. An employer cannot publish a shift until their account is approved.
+- The database enforces this, so it holds even if someone bypasses the app. The existing application check and shift-publishing check each get one extra rule, and every other rule stays as it is.
+- Employers can still save drafts while waiting for approval. Applications and shifts that already exist are not changed.
+- The app also explains why the Apply or Publish button is unavailable and links to the Documents page. This is just a helpful message; the database is what actually enforces the rule.
+- Tests prove that an unapproved locum's application is refused, an unapproved employer's publish is refused, and both succeed once the account is approved.
 - Every upload, view, approval, rejection and deletion is written to an audit log that can only be added to, never edited.
 
 ## Access rules (enforced by the database, not just hidden in the app)
@@ -37,7 +44,7 @@ No changes have been made. Every database, storage and access-rule step below wa
 - The public badge page reads through a single narrow database function that returns only the minimum fields for a valid, active token.
 
 ## Decisions needed from you
-1. Should missing approval block locums from applying and employers from publishing? I recommend yes, enforced in the database.
+1. Confirmed: approval is required before applying or publishing.
 2. Who gets the admin role? Please give the email address.
 3. Retention: how long to keep rejected or replaced files, and documents of closed accounts? I suggest 30 days and 12 months.
 4. Should the badge use the profile photo or the approved photo ID image? I recommend a separate profile photo that admins approve, so ID documents never appear publicly.
@@ -57,7 +64,7 @@ No changes have been made. Every database, storage and access-rule step below wa
   - `badge_tokens` (owner, token, active flag, expiry)
 - New fields on `profiles`: `avatar_path`, `avatar_status`, `approval_status`, `approved_at`.
 - Two private storage buckets, `documents` and `avatars`. File access rules check that the folder name matches the signed-in user's ID, with an admin exception.
-- New secure database functions: `admin_review_document`, `public_badge(token)` (the one function the public badge page may call), and `is_account_approved`. The application and shift checks would also call `is_account_approved` if decision 1 is yes.
+- New secure database functions: `admin_review_document`, `public_badge(token)` (the one function the public badge page may call), and `is_account_approved`. `validate_application` (on insert) and `validate_shift` (when the status becomes open) gain one `is_account_approved` check each. The rest of their logic stays the same.
 - Signed file links are created on the server after confirming the admin role.
 - Tests:
   - database scripts proving owner, admin, employer, other-user and signed-out access (employer is denied documents; signed-out sees only badge fields)
@@ -65,7 +72,7 @@ No changes have been made. Every database, storage and access-rule step below wa
   - a browser walkthrough: upload, admin approve or reject, badge scan
 
 ## Steps once approved
-1. Apply the database and storage changes (only after your explicit OK).
+1. Apply the database and storage changes, including the approval rule (only after your explicit OK).
 2. Documents page and admin review queue.
 3. Profile photo and the badge card.
 4. Public verification page and QR code.
