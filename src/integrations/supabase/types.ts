@@ -25,6 +25,7 @@ export type Database = {
           status: Database["public"]["Enums"]["application_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decided_at?: string | null
@@ -62,6 +63,45 @@ export type Database = {
           },
         ]
       }
+      badge_tokens: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          is_active: boolean
+          revoked_at: string | null
+          token: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          is_active?: boolean
+          revoked_at?: string | null
+          token: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          is_active?: boolean
+          revoked_at?: string | null
+          token?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "badge_tokens_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           application_id: string
@@ -74,6 +114,7 @@ export type Database = {
           locum_last_read_at: string | null
           shift_id: string
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           created_at?: string
@@ -113,6 +154,102 @@ export type Database = {
           },
         ]
       }
+      document_audit: {
+        Row: {
+          action: string
+          actor_id: string | null
+          category: Database["public"]["Enums"]["document_category"] | null
+          created_at: string
+          details: NonNullable<Json>
+          document_id: string | null
+          id: string
+          subject_user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          category?: Database["public"]["Enums"]["document_category"] | null
+          created_at?: string
+          details?: NonNullable<Json>
+          document_id?: string | null
+          id?: string
+          subject_user_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          category?: Database["public"]["Enums"]["document_category"] | null
+          created_at?: string
+          details?: NonNullable<Json>
+          document_id?: string | null
+          id?: string
+          subject_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_audit_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "document_audit_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "user_documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "document_audit_subject_user_id_fkey"
+            columns: ["subject_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      document_types: {
+        Row: {
+          account_role: Database["public"]["Enums"]["app_role"]
+          category: Database["public"]["Enums"]["document_category"]
+          description: string | null
+          id: string
+          is_mandatory: boolean
+          label: string
+          requires_expiry: boolean
+          retention_days: number
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_role: Database["public"]["Enums"]["app_role"]
+          category: Database["public"]["Enums"]["document_category"]
+          description?: string | null
+          id?: string
+          is_mandatory?: boolean
+          label: string
+          requires_expiry?: boolean
+          retention_days?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          account_role?: Database["public"]["Enums"]["app_role"]
+          category?: Database["public"]["Enums"]["document_category"]
+          description?: string | null
+          id?: string
+          is_mandatory?: boolean
+          label?: string
+          requires_expiry?: boolean
+          retention_days?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       locum_profiles: {
         Row: {
           available_days: number[]
@@ -133,6 +270,7 @@ export type Database = {
           user_id: string
           years_experience: number
         }
+        ComputedFields: never
         Insert: {
           available_days?: number[]
           available_from?: string | null
@@ -189,6 +327,7 @@ export type Database = {
           id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -224,6 +363,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -264,6 +404,7 @@ export type Database = {
           town: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address_line: string
           contact_email?: string | null
@@ -303,6 +444,13 @@ export type Database = {
       profiles: {
         Row: {
           account_status: Database["public"]["Enums"]["account_status"]
+          approval_notes: string | null
+          approval_status: Database["public"]["Enums"]["approval_status"]
+          approved_at: string | null
+          approved_by: string | null
+          avatar_path: string | null
+          avatar_rejection_reason: string | null
+          avatar_status: Database["public"]["Enums"]["avatar_status"]
           contact_email: string | null
           country: Database["public"]["Enums"]["country_code"]
           created_at: string
@@ -312,8 +460,16 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_status?: Database["public"]["Enums"]["account_status"]
+          approval_notes?: string | null
+          approval_status?: Database["public"]["Enums"]["approval_status"]
+          approved_at?: string | null
+          approved_by?: string | null
+          avatar_path?: string | null
+          avatar_rejection_reason?: string | null
+          avatar_status?: Database["public"]["Enums"]["avatar_status"]
           contact_email?: string | null
           country?: Database["public"]["Enums"]["country_code"]
           created_at?: string
@@ -325,6 +481,13 @@ export type Database = {
         }
         Update: {
           account_status?: Database["public"]["Enums"]["account_status"]
+          approval_notes?: string | null
+          approval_status?: Database["public"]["Enums"]["approval_status"]
+          approved_at?: string | null
+          approved_by?: string | null
+          avatar_path?: string | null
+          avatar_rejection_reason?: string | null
+          avatar_status?: Database["public"]["Enums"]["avatar_status"]
           contact_email?: string | null
           country?: Database["public"]["Enums"]["country_code"]
           created_at?: string
@@ -334,7 +497,15 @@ export type Database = {
           phone?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "profiles_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reports: {
         Row: {
@@ -352,6 +523,7 @@ export type Database = {
           shift_id: string | null
           status: Database["public"]["Enums"]["report_status"]
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           conversation_id?: string | null
@@ -421,6 +593,7 @@ export type Database = {
           shift_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_email: string
           contact_name?: string | null
@@ -478,6 +651,7 @@ export type Database = {
           town: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address_line: string
           application_deadline: string
@@ -552,6 +726,92 @@ export type Database = {
           },
         ]
       }
+      user_documents: {
+        Row: {
+          category: Database["public"]["Enums"]["document_category"]
+          created_at: string
+          expires_at: string | null
+          file_name: string
+          file_size_bytes: number
+          id: string
+          is_current: boolean
+          mime_type: string
+          purge_after: string | null
+          rejection_reason: string | null
+          replaced_by_id: string | null
+          review_date: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["document_status"]
+          storage_path: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: Database["public"]["Enums"]["document_category"]
+          created_at?: string
+          expires_at?: string | null
+          file_name: string
+          file_size_bytes: number
+          id?: string
+          is_current?: boolean
+          mime_type: string
+          purge_after?: string | null
+          rejection_reason?: string | null
+          replaced_by_id?: string | null
+          review_date?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["document_status"]
+          storage_path: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["document_category"]
+          created_at?: string
+          expires_at?: string | null
+          file_name?: string
+          file_size_bytes?: number
+          id?: string
+          is_current?: boolean
+          mime_type?: string
+          purge_after?: string | null
+          rejection_reason?: string | null
+          replaced_by_id?: string | null
+          review_date?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["document_status"]
+          storage_path?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_documents_replaced_by_id_fkey"
+            columns: ["replaced_by_id"]
+            isOneToOne: false
+            referencedRelation: "user_documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_documents_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_documents_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -559,6 +819,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -578,6 +839,37 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_delete_document: { Args: { _document_id: string }; Returns: string }
+      admin_log_document_view: {
+        Args: { _document_id: string }
+        Returns: undefined
+      }
+      admin_review_avatar: {
+        Args: {
+          _decision: string
+          _rejection_reason?: string
+          _user_id: string
+        }
+        Returns: undefined
+      }
+      admin_review_document: {
+        Args: {
+          _decision: string
+          _document_id: string
+          _expires_at?: string
+          _rejection_reason?: string
+          _review_date?: string
+        }
+        Returns: undefined
+      }
+      admin_set_account_approval: {
+        Args: {
+          _notes?: string
+          _status: Database["public"]["Enums"]["approval_status"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
       admin_set_shift_moderation: {
         Args: {
           _moderation: Database["public"]["Enums"]["moderation_status"]
@@ -592,12 +884,25 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_update_document_type: {
+        Args: {
+          _id: string
+          _is_mandatory: boolean
+          _requires_expiry: boolean
+          _retention_days?: number
+        }
+        Returns: undefined
+      }
       choose_account_role: {
         Args: { _role: Database["public"]["Enums"]["app_role"] }
         Returns: undefined
       }
       has_active_application: {
         Args: { _shift_id: string; _user_id: string }
+        Returns: boolean
+      }
+      has_all_mandatory_documents: {
+        Args: { _user_id: string }
         Returns: boolean
       }
       has_applied: {
@@ -611,6 +916,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_account_approved: { Args: { _user_id: string }; Returns: boolean }
       is_active_user: { Args: { _user_id: string }; Returns: boolean }
       is_applicant_of_employer: {
         Args: { _employer_id: string; _locum_id: string }
@@ -623,6 +929,15 @@ export type Database = {
       is_reported_conversation: {
         Args: { _conversation_id: string }
         Returns: boolean
+      }
+      issue_badge_token: {
+        Args: { _rotate?: boolean }
+        Returns: {
+          created_at: string
+          expires_at: string
+          id: string
+          token: string
+        }[]
       }
       mark_conversation_read: {
         Args: { _conversation_id: string }
@@ -655,12 +970,40 @@ export type Database = {
           unread_count: number
         }[]
       }
-      my_unread_message_count: { Args: never; Returns: number }
+      my_unread_message_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       owns_shift: {
         Args: { _shift_id: string; _user_id: string }
         Returns: boolean
       }
+      public_badge: {
+        Args: { _token: string }
+        Returns: {
+          approved_at: string
+          badge_expires_at: string
+          full_name: string
+          has_approved_avatar: boolean
+          identity_documents_approved: boolean
+          psi_independently_verified: boolean
+          psi_number: string
+        }[]
+      }
+      revoke_badge_token: { Args: { _token_id?: string }; Returns: undefined }
       start_conversation: { Args: { _application_id: string }; Returns: string }
+      submit_avatar: { Args: { _storage_path: string }; Returns: undefined }
+      submit_user_document: {
+        Args: {
+          _category: Database["public"]["Enums"]["document_category"]
+          _expires_at?: string
+          _file_name: string
+          _file_size_bytes: number
+          _mime_type: string
+          _storage_path: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       account_status: "active" | "suspended"
@@ -671,8 +1014,17 @@ export type Database = {
         | "accepted"
         | "declined"
         | "withdrawn"
+      approval_status: "pending" | "approved" | "rejected"
+      avatar_status: "none" | "pending" | "approved" | "rejected"
       country_code: "IE" | "UK"
       currency_code: "EUR" | "GBP"
+      document_category:
+        | "proof_of_address"
+        | "photo_id"
+        | "cv"
+        | "garda_vetting"
+        | "psi_certificate"
+      document_status: "pending" | "approved" | "rejected" | "superseded"
       moderation_status: "visible" | "hidden"
       registration_body: "PSI" | "GPhC"
       report_reason:
@@ -819,8 +1171,18 @@ export const Constants = {
         "declined",
         "withdrawn",
       ],
+      approval_status: ["pending", "approved", "rejected"],
+      avatar_status: ["none", "pending", "approved", "rejected"],
       country_code: ["IE", "UK"],
       currency_code: ["EUR", "GBP"],
+      document_category: [
+        "proof_of_address",
+        "photo_id",
+        "cv",
+        "garda_vetting",
+        "psi_certificate",
+      ],
+      document_status: ["pending", "approved", "rejected", "superseded"],
       moderation_status: ["visible", "hidden"],
       registration_body: ["PSI", "GPhC"],
       report_reason: [

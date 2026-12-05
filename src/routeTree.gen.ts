@@ -17,10 +17,12 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDocumentsRouteImport } from './routes/_authenticated/documents'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as ShiftsIndexRouteImport } from './routes/shifts.index'
 import { Route as ShiftsShiftIdRouteImport } from './routes/shifts.$shiftId'
+import { Route as VerifyTokenRouteImport } from './routes/verify.$token'
 import { Route as AuthenticatedEmployerIndexRouteImport } from './routes/_authenticated/employer.index'
 import { Route as AuthenticatedEmployerPharmacyRouteImport } from './routes/_authenticated/employer.pharmacy'
 import { Route as AuthenticatedLocumIndexRouteImport } from './routes/_authenticated/locum.index'
@@ -68,6 +70,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDocumentsRoute = AuthenticatedDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedNotificationsRoute =
   AuthenticatedNotificationsRouteImport.update({
     id: '/notifications',
@@ -87,6 +94,11 @@ const ShiftsIndexRoute = ShiftsIndexRouteImport.update({
 const ShiftsShiftIdRoute = ShiftsShiftIdRouteImport.update({
   id: '/shifts/$shiftId',
   path: '/shifts/$shiftId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyTokenRoute = VerifyTokenRouteImport.update({
+  id: '/verify/$token',
+  path: '/verify/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedEmployerIndexRoute =
@@ -139,9 +151,11 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/documents': typeof AuthenticatedDocumentsRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/shifts/$shiftId': typeof ShiftsShiftIdRoute
+  '/verify/$token': typeof VerifyTokenRoute
   '/shifts/': typeof ShiftsIndexRoute
   '/employer/pharmacy': typeof AuthenticatedEmployerPharmacyRoute
   '/locum/profile': typeof AuthenticatedLocumProfileRoute
@@ -159,9 +173,11 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/documents': typeof AuthenticatedDocumentsRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/shifts/$shiftId': typeof ShiftsShiftIdRoute
+  '/verify/$token': typeof VerifyTokenRoute
   '/shifts': typeof ShiftsIndexRoute
   '/employer/pharmacy': typeof AuthenticatedEmployerPharmacyRoute
   '/locum/profile': typeof AuthenticatedLocumProfileRoute
@@ -181,9 +197,11 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/documents': typeof AuthenticatedDocumentsRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/shifts/$shiftId': typeof ShiftsShiftIdRoute
+  '/verify/$token': typeof VerifyTokenRoute
   '/shifts/': typeof ShiftsIndexRoute
   '/_authenticated/employer/pharmacy': typeof AuthenticatedEmployerPharmacyRoute
   '/_authenticated/locum/profile': typeof AuthenticatedLocumProfileRoute
@@ -203,9 +221,11 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin'
     | '/dashboard'
+    | '/documents'
     | '/notifications'
     | '/onboarding'
     | '/shifts/$shiftId'
+    | '/verify/$token'
     | '/shifts/'
     | '/employer/pharmacy'
     | '/locum/profile'
@@ -223,9 +243,11 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin'
     | '/dashboard'
+    | '/documents'
     | '/notifications'
     | '/onboarding'
     | '/shifts/$shiftId'
+    | '/verify/$token'
     | '/shifts'
     | '/employer/pharmacy'
     | '/locum/profile'
@@ -244,9 +266,11 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
+    | '/_authenticated/documents'
     | '/_authenticated/notifications'
     | '/_authenticated/onboarding'
     | '/shifts/$shiftId'
+    | '/verify/$token'
     | '/shifts/'
     | '/_authenticated/employer/pharmacy'
     | '/_authenticated/locum/profile'
@@ -265,6 +289,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
   ShiftsShiftIdRoute: typeof ShiftsShiftIdRoute
+  VerifyTokenRoute: typeof VerifyTokenRoute
   ShiftsIndexRoute: typeof ShiftsIndexRoute
 }
 
@@ -326,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/documents': {
+      id: '/_authenticated/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof AuthenticatedDocumentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/notifications': {
       id: '/_authenticated/notifications'
       path: '/notifications'
@@ -352,6 +384,13 @@ declare module '@tanstack/react-router' {
       path: '/shifts/$shiftId'
       fullPath: '/shifts/$shiftId'
       preLoaderRoute: typeof ShiftsShiftIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify/$token': {
+      id: '/verify/$token'
+      path: '/verify/$token'
+      fullPath: '/verify/$token'
+      preLoaderRoute: typeof VerifyTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/employer/': {
@@ -409,6 +448,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDocumentsRoute: typeof AuthenticatedDocumentsRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedEmployerPharmacyRoute: typeof AuthenticatedEmployerPharmacyRoute
@@ -423,6 +463,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDocumentsRoute: AuthenticatedDocumentsRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedEmployerPharmacyRoute: AuthenticatedEmployerPharmacyRoute,
@@ -446,6 +487,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,
   ShiftsShiftIdRoute: ShiftsShiftIdRoute,
+  VerifyTokenRoute: VerifyTokenRoute,
   ShiftsIndexRoute: ShiftsIndexRoute,
 }
 export const routeTree = rootRouteImport
